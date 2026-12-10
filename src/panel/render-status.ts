@@ -27,24 +27,24 @@ export function barClass(snapshot: PresencePanelSnapshot | null | undefined): st
 }
 
 export function indicatorLabel(snapshot: PresencePanelSnapshot | null | undefined): string {
-  if (!snapshot || !snapshot.status) return 'Waiting for worker snapshot'
-  if (snapshot.fields && snapshot.fields.enabled === false) return 'Disabled'
+  if (!snapshot || !snapshot.status) return '等待背景程式回報'
+  if (snapshot.fields && snapshot.fields.enabled === false) return '已停用'
   if (snapshot.status.connected) {
-    return snapshot.status.localFailing ? 'Connected · updates failing' : 'Connected · local'
+    return snapshot.status.localFailing ? '已連線 · 更新失敗' : '已連線 · 本機'
   }
-  if (snapshot.status.sink === 'bridge') return 'Publishing · bridge'
-  if (snapshot.status.enabled) return 'Disconnected'
-  return 'Disabled'
+  if (snapshot.status.sink === 'bridge') return '傳送中 · 橋接'
+  if (snapshot.status.enabled) return '未連線'
+  return '已停用'
 }
 
 export function sinkTile(snapshot: PresencePanelSnapshot): readonly [string, string] {
   const status = snapshot.status
-  if (snapshot.fields && snapshot.fields.enabled === false) return ['Off', 'Disabled']
+  if (snapshot.fields && snapshot.fields.enabled === false) return ['關閉', '已停用']
   if (status.connected) {
-    return ['Local', status.client && status.client.label ? `${status.client.label} \u00b7 IPC` : 'Discord IPC']
+    return ['本機', status.client && status.client.label ? `${status.client.label} \u00b7 IPC` : 'Discord IPC']
   }
-  if (status.sink === 'bridge') return ['Bridge', 'Companion app']
-  return ['Off', 'Not connected']
+  if (status.sink === 'bridge') return ['橋接', '橋接小程式']
+  return ['關閉', '未連線']
 }
 
 export function renderHostBadge(snapshot: PresencePanelSnapshot | null | undefined): void {
@@ -125,7 +125,7 @@ export function renderCard(snapshot: PresencePanelSnapshot): void {
   const summary = snapshot.status.lastActivity
   const details = card ? card.details : summary && summary.details
   const state = card ? card.state : summary && summary.state
-  setText('dcard-details', details, 'Waiting for first update')
+  setText('dcard-details', details, '等待第一次更新')
   setText('dcard-state', state)
   // Why: the key becomes part of a file path, so only known state assets pass.
   const match = card && STATE_ASSET_RE.exec(card.smallImageKey)

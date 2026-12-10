@@ -11,7 +11,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rich Presence for Discord</title>
+    <title>Discord 狀態顯示</title>
     <style>
 :root {
   color-scheme: dark light;
@@ -1095,33 +1095,33 @@ pre.log {
       <header class="row between" id="status-bar">
         <div class="row">
           <span class="dot" id="dot" aria-hidden="true"></span>
-          <b id="indicator-label">Waiting for worker snapshot</b>
+          <b id="indicator-label">等待背景程式回報</b>
           <span class="host-badge hidden" id="host-badge"></span>
         </div>
         <div class="row">
-          <div class="seg sm" id="view-switch" role="group" aria-label="Panel view">
-            <button type="button" class="on" id="view-full">Full</button>
-            <button type="button" id="view-minimal">Minimal</button>
+          <div class="seg sm" id="view-switch" role="group" aria-label="面板檢視">
+            <button type="button" class="on" id="view-full">完整</button>
+            <button type="button" id="view-minimal">精簡</button>
           </div>
-          <button type="button" class="icon-btn" id="btn-show-all" aria-label="Show hidden sections" title="Show all hidden sections" disabled>
+          <button type="button" class="icon-btn" id="btn-show-all" aria-label="顯示隱藏的區塊" title="顯示全部隱藏的區塊" disabled>
             <svg class="glyph" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a10.6 10.6 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span class="badge" id="show-all-count"></span>
           </button>
-          <button type="button" class="icon-btn" id="btn-refresh" aria-label="Refresh" title="Refresh now">
+          <button type="button" class="icon-btn" id="btn-refresh" aria-label="重新整理" title="立即重新整理">
             <svg class="glyph" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>
           </button>
         </div>
       </header>
       <p class="flash" id="flash" role="status"></p>
       <div class="row g6 hidden" id="hidden-tray">
-        <span class="muted small" id="hidden-tray-label">Hidden (0)</span>
-        <button type="button" class="btn sm" id="tray-show-all">Show all</button>
+        <span class="muted small" id="hidden-tray-label">已隱藏（0）</span>
+        <button type="button" class="btn sm" id="tray-show-all">全部顯示</button>
         <div class="row g6" id="hidden-chips"></div>
       </div>
       <div class="sr-only" id="order-live" aria-live="polite"></div>
 
-      <section class="hero hidden" id="min-hero" data-state="idle" aria-label="Current state">
-        <div class="row"><span class="pulse" aria-hidden="true"></span><span class="live">Live on Discord</span></div>
-        <div class="big" id="min-state">Idle</div>
+      <section class="hero hidden" id="min-hero" data-state="idle" aria-label="目前狀態">
+        <div class="row"><span class="pulse" aria-hidden="true"></span><span class="live">Discord 顯示中</span></div>
+        <div class="big" id="min-state">閒置</div>
         <div class="tim" id="min-meta"></div>
         <div class="quote" id="min-details"></div>
         <img id="min-img" src="../assets/state-idle.png" alt="" width="132" height="132" />
@@ -1129,49 +1129,49 @@ pre.log {
 
       <div class="col" id="sections">
         <div class="row g6 full-only" id="actions-row" data-block="actions">
-          <button type="button" class="drag-handle" data-drag-handle="actions" aria-label="Reorder Actions" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button>
-          <button type="button" class="btn" id="btn-reload">Reload</button>
-          <button type="button" class="btn" id="btn-clear">Clear</button>
-          <button type="button" class="btn" id="btn-toggle">Pause</button>
-          <button type="button" class="btn push" id="btn-status">Status</button>
-          <button type="button" class="eye-btn" id="eye-actions" data-hide="actions" aria-pressed="false" aria-label="Hide actions" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" class="drag-handle" data-drag-handle="actions" aria-label="Reorder Actions" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button>
+          <button type="button" class="btn" id="btn-reload">重新連線</button>
+          <button type="button" class="btn" id="btn-clear">清除</button>
+          <button type="button" class="btn" id="btn-toggle">暫停</button>
+          <button type="button" class="btn push" id="btn-status">狀態</button>
+          <button type="button" class="eye-btn" id="eye-actions" data-hide="actions" aria-pressed="false" aria-label="Hide actions" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
 
-        <section class="dcard full-only" id="preview-card" data-block="preview" aria-label="Discord profile preview">
+        <section class="dcard full-only" id="preview-card" data-block="preview" aria-label="Discord 個人檔案預覽">
           <div class="row between head">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="preview" aria-label="Reorder Discord preview" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="kicker">Playing a game</div></span>
-            <button type="button" class="eye-btn" id="eye-preview" data-hide="preview" aria-pressed="false" aria-label="Hide Discord preview" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="preview" aria-label="Reorder Discord preview" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="kicker">正在玩</div></span>
+            <button type="button" class="eye-btn" id="eye-preview" data-hide="preview" aria-pressed="false" aria-label="Hide Discord preview" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="row top">
             <img id="dcard-img" src="../assets/state-idle.png" alt="" width="64" height="64" />
             <div class="dtext">
               <div class="t1">Orca</div>
-              <div class="t2" id="dcard-details">Waiting for first update</div>
+              <div class="t2" id="dcard-details">等待第一次更新</div>
               <div class="t3" id="dcard-state"></div>
               <div class="t4 hidden" id="dcard-timer"></div>
             </div>
           </div>
         </section>
 
-        <section class="card" id="strip-card" data-block="strip" aria-label="Last 30 minutes">
+        <section class="card" id="strip-card" data-block="strip" aria-label="最近 30 分鐘">
           <div class="row between mb6">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="strip" aria-label="Reorder Last 30 min" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Last 30 min</span></span>
-            <span class="row g6"><span class="muted small">now →</span><button type="button" class="eye-btn" id="eye-strip" data-hide="strip" aria-pressed="false" aria-label="Hide Last 30 min" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="strip" aria-label="Reorder Last 30 min" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">最近 30 分鐘</span></span>
+            <span class="row g6"><span class="muted small">現在 →</span><button type="button" class="eye-btn" id="eye-strip" data-hide="strip" aria-pressed="false" aria-label="Hide Last 30 min" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
           </div>
           <div class="strip" id="strip"></div>
           <div class="leg">
-            <span><i class="dot" data-state="working"></i>working</span>
-            <span><i class="dot" data-state="waiting"></i>waiting</span>
-            <span><i class="dot" data-state="blocked"></i>blocked</span>
-            <span><i class="dot" data-state="completed"></i>completed</span>
-            <span><i class="dot" data-state="idle"></i>idle</span>
+            <span><i class="dot" data-state="working"></i>工作中</span>
+            <span><i class="dot" data-state="waiting"></i>等待中</span>
+            <span><i class="dot" data-state="blocked"></i>卡住</span>
+            <span><i class="dot" data-state="completed"></i>完成</span>
+            <span><i class="dot" data-state="idle"></i>閒置</span>
           </div>
         </section>
 
-        <section class="card tile full-only" id="tile-agents-card" data-block="tiles" aria-label="Agents summary">
+        <section class="card tile full-only" id="tile-agents-card" data-block="tiles" aria-label="AI 房摘要">
           <div class="row between">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="tiles" aria-label="Reorder Agents tile" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="l">Agents</div></span>
-            <button type="button" class="eye-btn" id="eye-tiles" data-hide="tiles" aria-pressed="false" aria-label="Hide Agents tile" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="tiles" aria-label="Reorder Agents tile" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="l">AI 房</div></span>
+            <button type="button" class="eye-btn" id="eye-tiles" data-hide="tiles" aria-pressed="false" aria-label="Hide Agents tile" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="tile-body">
             <div class="v" id="tile-agents">0</div>
@@ -1181,19 +1181,19 @@ pre.log {
 
         <section class="card tile full-only" id="tile-sink-card" data-block="sink" aria-label="Sending to">
           <div class="row between">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="sink" aria-label="Reorder Sending to" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="l">Sending to</div></span>
-            <button type="button" class="eye-btn" id="eye-sink" data-hide="sink" aria-pressed="false" aria-label="Hide Sending to" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="sink" aria-label="Reorder Sending to" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><div class="l">送往</div></span>
+            <button type="button" class="eye-btn" id="eye-sink" data-hide="sink" aria-pressed="false" aria-label="Hide Sending to" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="tile-body">
-            <div class="v" id="tile-sink">Off</div>
-            <div class="l" id="tile-sink-sub">Not connected</div>
+            <div class="v" id="tile-sink">關閉</div>
+            <div class="l" id="tile-sink-sub">未連線</div>
           </div>
         </section>
 
         <section class="card hidden full-only" id="client-card" data-block="client" aria-label="Discord client">
           <div class="row between mb6">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="client" aria-label="Reorder Discord client" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Discord client</span></span>
-            <button type="button" class="eye-btn" id="eye-client" data-hide="client" aria-pressed="false" aria-label="Hide Discord client" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="client" aria-label="Reorder Discord client" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Discord 程式</span></span>
+            <button type="button" class="eye-btn" id="eye-client" data-hide="client" aria-pressed="false" aria-label="Hide Discord client" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <select class="select" id="client-select" aria-label="Discord client"></select>
           <p class="muted small hidden" id="client-note"></p>
@@ -1201,81 +1201,81 @@ pre.log {
 
         <section class="card" id="detail-card" data-block="detail" aria-label="Detail level">
           <div class="row between mb6">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="detail" aria-label="Reorder Detail level" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Detail level</span></span>
-            <button type="button" class="eye-btn" id="eye-detail" data-hide="detail" aria-pressed="false" aria-label="Hide Detail level" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="detail" aria-label="Reorder Detail level" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">顯示詳細度</span></span>
+            <button type="button" class="eye-btn" id="eye-detail" data-hide="detail" aria-pressed="false" aria-label="Hide Detail level" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="seg" id="detail-seg" role="group" aria-label="Detail level"></div>
         </section>
 
         <section class="card col full-only" id="agents-card" data-block="agents" aria-label="Agents">
           <div class="row between">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="agents" aria-label="Reorder Agents" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Agents</span></span>
-            <button type="button" class="eye-btn" id="eye-agents" data-hide="agents" aria-pressed="false" aria-label="Hide Agents" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="agents" aria-label="Reorder Agents" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">AI 房</span></span>
+            <button type="button" class="eye-btn" id="eye-agents" data-hide="agents" aria-pressed="false" aria-label="Hide Agents" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="col g6" id="agents-list"></div>
-          <div class="muted small" id="agents-empty">No agents yet</div>
+          <div class="muted small" id="agents-empty">還沒有 AI 房</div>
         </section>
 
         <section class="card col g7 full-only" id="toggles-card" data-block="toggles" aria-label="Show on Discord">
           <div class="row between">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="toggles" aria-label="Reorder Show on Discord" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Show on Discord</span></span>
-            <button type="button" class="eye-btn" id="eye-toggles" data-hide="toggles" aria-pressed="false" aria-label="Hide Show on Discord" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="toggles" aria-label="Reorder Show on Discord" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">在 Discord 顯示</span></span>
+            <button type="button" class="eye-btn" id="eye-toggles" data-hide="toggles" aria-pressed="false" aria-label="Hide Show on Discord" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <div class="row between"><span>Agent state</span><input type="checkbox" class="sw" id="sw-showAgentState" role="switch" /></div>
-          <div class="row between"><span>Agent count</span><input type="checkbox" class="sw" id="sw-showAgentCount" role="switch" /></div>
-          <div class="row between"><span>Elapsed timer</span><input type="checkbox" class="sw" id="sw-showElapsed" role="switch" /></div>
-          <div class="row between"><span>Project name</span><input type="checkbox" class="sw" id="sw-showProject" role="switch" /></div>
-          <div class="row between"><span>Branch</span><input type="checkbox" class="sw" id="sw-showBranch" role="switch" /></div>
-          <div class="row between"><span>Terminal count</span><input type="checkbox" class="sw" id="sw-showTerminals" role="switch" /></div>
-          <div class="row between"><span>Machine name</span><input type="checkbox" class="sw" id="sw-showMachine" role="switch" /></div>
+          <div class="row between"><span>AI 房狀態</span><input type="checkbox" class="sw" id="sw-showAgentState" role="switch" /></div>
+          <div class="row between"><span>AI 房數</span><input type="checkbox" class="sw" id="sw-showAgentCount" role="switch" /></div>
+          <div class="row between"><span>計時</span><input type="checkbox" class="sw" id="sw-showElapsed" role="switch" /></div>
+          <div class="row between"><span>專案名稱</span><input type="checkbox" class="sw" id="sw-showProject" role="switch" /></div>
+          <div class="row between"><span>分支</span><input type="checkbox" class="sw" id="sw-showBranch" role="switch" /></div>
+          <div class="row between"><span>終端機數</span><input type="checkbox" class="sw" id="sw-showTerminals" role="switch" /></div>
+          <div class="row between"><span>電腦名稱</span><input type="checkbox" class="sw" id="sw-showMachine" role="switch" /></div>
           <div class="row between">
-            <span>Session stats</span>
-            <select class="select sm" id="sel-showSessionStats" aria-label="Show session stats">
-              <option value="off">Off</option>
-              <option value="tokens">Tokens</option>
-              <option value="messages">Messages</option>
-              <option value="both">Both</option>
+            <span>對話統計</span>
+            <select class="select sm" id="sel-showSessionStats" aria-label="顯示對話統計">
+              <option value="off">關閉</option>
+              <option value="tokens">Token</option>
+              <option value="messages">訊息</option>
+              <option value="both">兩者</option>
             </select>
           </div>
         </section>
 
         <section class="card col g6 full-only feature-disabled" id="leaderboards-card" data-block="leaderboards" aria-label="Leaderboards">
           <div class="row between">
-            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="leaderboards" aria-label="Reorder Leaderboards" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">Leaderboards</span></span>
-            <button type="button" class="eye-btn" id="eye-leaderboards" data-hide="leaderboards" aria-pressed="false" aria-label="Hide Leaderboards" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <span class="row g4"><button type="button" class="drag-handle" data-drag-handle="leaderboards" aria-label="Reorder Leaderboards" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button><span class="h">排行榜</span></span>
+            <button type="button" class="eye-btn" id="eye-leaderboards" data-hide="leaderboards" aria-pressed="false" aria-label="Hide Leaderboards" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="lb-head" id="lb-head">
-            <span class="lb-col-ws">Workspace</span>
-            <button type="button" class="lb-sort" id="lb-sort-messages" data-lb-sort="messages" aria-pressed="false">Messages</button>
-            <button type="button" class="lb-sort on" id="lb-sort-tokens" data-lb-sort="tokens" aria-pressed="true">Tokens</button>
+            <span class="lb-col-ws">工作區</span>
+            <button type="button" class="lb-sort" id="lb-sort-messages" data-lb-sort="messages" aria-pressed="false">訊息</button>
+            <button type="button" class="lb-sort on" id="lb-sort-tokens" data-lb-sort="tokens" aria-pressed="true">Token</button>
           </div>
           <div class="col g6" id="lb-rows"></div>
-          <div class="muted small" id="lb-empty">No local session history yet</div>
-          <div class="muted small lb-caption">Local &amp; WSL history</div>
+          <div class="muted small" id="lb-empty">還沒有本機對話紀錄</div>
+          <div class="muted small lb-caption">本機與 WSL 紀錄</div>
         </section>
 
         <div class="logs-box full-only" id="logs-box" data-block="logs">
           <div class="logs-actions">
-            <button type="button" class="drag-handle" data-drag-handle="logs" aria-label="Reorder Logs" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button>
-            <button type="button" class="eye-btn" id="eye-logs" data-hide="logs" aria-pressed="false" aria-label="Hide Logs" title="Hide"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button type="button" class="drag-handle" data-drag-handle="logs" aria-label="Reorder Logs" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="拖曳調整順序 · Alt+↑/↓"><svg viewBox="0 0 12 16" width="10" height="14" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg></button>
+            <button type="button" class="eye-btn" id="eye-logs" data-hide="logs" aria-pressed="false" aria-label="Hide Logs" title="隱藏"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <details class="logs">
-            <summary id="logs-summary">Logs</summary>
+            <summary id="logs-summary">記錄</summary>
             <div class="log-toolbar">
-              <button type="button" class="btn" id="btn-log-clear">Clear view</button>
-              <button type="button" class="btn" id="btn-log-copy">Copy</button>
-              <button type="button" class="btn hidden" id="btn-log-save">Save</button>
+              <button type="button" class="btn" id="btn-log-clear">清除畫面</button>
+              <button type="button" class="btn" id="btn-log-copy">複製</button>
+              <button type="button" class="btn hidden" id="btn-log-save">存檔</button>
             </div>
-            <pre class="log" id="log-view">No log lines yet. Click Status to generate some.</pre>
+            <pre class="log" id="log-view">還沒有記錄。按「狀態」產生一些。</pre>
           </details>
         </div>
       </div>
 
       <div class="order-footer hidden" id="order-footer">
-        <button type="button" class="btn sm ghost" id="btn-reset-order">Reset layout</button>
+        <button type="button" class="btn sm ghost" id="btn-reset-order">重設版面</button>
       </div>
       <footer class="panel-footer">
-        <button type="button" id="btn-star">Star on GitHub</button>
+        <button type="button" id="btn-star">到 GitHub 按星</button>
         <span id="panel-version"></span>
       </footer>
     </div>
@@ -1330,24 +1330,24 @@ pre.log {
     idle: "state-idle"
   };
   var DETAIL_LABELS = {
-    off: "Off",
-    generic: "Generic",
-    workspace: "Workspace",
-    full: "Full"
+    off: "關閉",
+    generic: "一般",
+    workspace: "工作區",
+    full: "完整"
   };
   var DETAIL_LEVEL_ENTRIES = DETAIL_LEVELS.map((level) => [level, DETAIL_LABELS[level]]);
   var SECTION_META = {
-    preview: ["preview-card", "Discord preview"],
-    strip: ["strip-card", "Last 30 min"],
-    tiles: ["tile-agents-card", "Agents tile"],
-    sink: ["tile-sink-card", "Sending to"],
-    client: ["client-card", "Discord client"],
-    detail: ["detail-card", "Detail level"],
-    agents: ["agents-card", "Agents"],
-    toggles: ["toggles-card", "Show on Discord"],
-    actions: ["actions-row", "Actions"],
-    leaderboards: ["leaderboards-card", "Leaderboards"],
-    logs: ["logs-box", "Logs"]
+    preview: ["preview-card", "Discord 預覽"],
+    strip: ["strip-card", "最近 30 分鐘"],
+    tiles: ["tile-agents-card", "AI 房數卡"],
+    sink: ["tile-sink-card", "送往"],
+    client: ["client-card", "Discord 程式"],
+    detail: ["detail-card", "顯示詳細度"],
+    agents: ["agents-card", "AI 房"],
+    toggles: ["toggles-card", "在 Discord 顯示"],
+    actions: ["actions-row", "動作"],
+    leaderboards: ["leaderboards-card", "排行榜"],
+    logs: ["logs-box", "記錄"]
   };
   var PANEL_SECTIONS = HIDDEN_PANEL_IDS.map((id) => [id, SECTION_META[id][0], SECTION_META[id][1]]);
   var SECTION_BY_ID = Object.fromEntries(PANEL_SECTIONS.map((entry) => [entry[0], entry]));
@@ -1369,7 +1369,7 @@ pre.log {
     discord: "Discord"
   };
   var HOST_LABELS = {
-    local: "Local",
+    local: "本機",
     ssh: "SSH",
     wsl: "WSL/VM"
   };
@@ -1563,11 +1563,11 @@ pre.log {
       clientsSignature = signature;
       clearChildren(select);
       const entries = [
-        { id: "auto", label: "Auto (first found)" },
+        { id: "auto", label: "自動（第一個找到的）" },
         ...clients
       ];
       if (missing) {
-        entries.push({ id: chosen, label: `${clientIdName(chosen)} (not running)`, disabled: true });
+        entries.push({ id: chosen, label: `${clientIdName(chosen)}（沒在執行）`, disabled: true });
       }
       entries.forEach((entry) => {
         const option = document.createElement("option");
@@ -1582,7 +1582,7 @@ pre.log {
       select.value = chosen;
     const fallback = !!snapshot.status.clientFallback;
     setClass($("client-note"), "hidden", !fallback);
-    setText("client-note", fallback ? `Chosen client not running — using ${snapshot.status.client ? snapshot.status.client.label : "the first one found"}.` : "");
+    setText("client-note", fallback ? `Chosen client not running — using ${snapshot.status.client ? snapshot.status.client.label : "第一個找到的"}.` : "");
   }
   function renderControls(snapshot) {
     const fields = snapshot.fields;
@@ -1613,7 +1613,7 @@ pre.log {
     const writeSetting = (key, value, els) => {
       const host = getOrca()?.host;
       if (!host || typeof host.call !== "function") {
-        flash("Settings are not available in this host.");
+        flash("這裡無法使用設定。");
         const snap = getLastSnapshot();
         if (snap)
           renderControls(snap);
@@ -1682,23 +1682,23 @@ pre.log {
       });
     };
     const run = (command, doneMessage) => request("presence.run", { command }).then((result) => {
-      flash(result && result.ok === false ? result.message || "Command failed." : doneMessage);
+      flash(result && result.ok === false ? result.message || "指令失敗。" : doneMessage);
       return onRefresh();
     }, (error) => {
       flash(`Command failed: ${errorText(error)}`);
     });
     $("btn-refresh")?.addEventListener("click", () => void forceRefresh());
-    $("btn-status")?.addEventListener("click", () => void run("presence.status", "Status sent as a notification."));
-    $("btn-toggle")?.addEventListener("click", () => void run("presence.toggle", "Toggled presence."));
-    $("btn-reload")?.addEventListener("click", () => void run("presence.reload", "Reloaded the Discord connection."));
-    $("btn-clear")?.addEventListener("click", () => void run("presence.clear", "Presence cleared until the next event."));
+    $("btn-status")?.addEventListener("click", () => void run("presence.status", "狀態已用通知送出。"));
+    $("btn-toggle")?.addEventListener("click", () => void run("presence.toggle", "已切換顯示。"));
+    $("btn-reload")?.addEventListener("click", () => void run("presence.reload", "已重新連線 Discord。"));
+    $("btn-clear")?.addEventListener("click", () => void run("presence.clear", "已清除狀態，下次有動作時再顯示。"));
   }
   function wireLogs() {
     $("btn-log-clear")?.addEventListener("click", () => {
       const logEl = $("log-view");
       if (logEl)
         logEl.textContent = "";
-      flash("Cleared this view only (not the on-disk log).");
+      flash("只清除畫面（記錄檔沒刪）。");
     });
     $("btn-log-copy")?.addEventListener("click", () => {
       const logEl = $("log-view");
@@ -1726,7 +1726,7 @@ pre.log {
         copiedSync = false;
       }
       if (copiedSync) {
-        flash("Logs copied.");
+        flash("記錄已複製。");
         return;
       }
       const fallback = () => {
@@ -1734,7 +1734,7 @@ pre.log {
         flash("Logs selected — copy with the system shortcut.");
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => flash("Logs copied."), fallback);
+        navigator.clipboard.writeText(text).then(() => flash("記錄已複製。"), fallback);
       } else {
         fallback();
       }
@@ -1749,7 +1749,7 @@ pre.log {
           suggestedName: "discord-presence.log",
           mimeType: "text/plain",
           data: text
-        })).then((result) => flash(result && result.status === "saved" ? "Logs saved." : "Save cancelled."), (error) => flash(`Save failed: ${errorText(error)}`));
+        })).then((result) => flash(result && result.status === "saved" ? "記錄已存檔。" : "已取消存檔。"), (error) => flash(`Save failed: ${errorText(error)}`));
       });
     }
   }
@@ -1814,11 +1814,11 @@ pre.log {
       row.className = clickable ? "agent-row agent-btn" : "agent-row";
       if (clickable) {
         row.setAttribute("type", "button");
-        row.setAttribute("title", "Jump to agent terminal");
+        row.setAttribute("title", "跳到這個 AI 房的終端機");
         row.addEventListener("click", () => {
           request("presence.focus-agent", { key: agent.focusKey }).then((res) => {
             if (res && res.ok === false)
-              flash(res.message || "Could not focus agent terminal.");
+              flash(res.message || "無法切到這個 AI 房的終端機。");
           }, (error) => {
             flash(`Focus failed: ${errorText(error)}`);
           });
@@ -2011,28 +2011,28 @@ pre.log {
   }
   function indicatorLabel(snapshot) {
     if (!snapshot || !snapshot.status)
-      return "Waiting for worker snapshot";
+      return "等待背景程式回報";
     if (snapshot.fields && snapshot.fields.enabled === false)
-      return "Disabled";
+      return "已停用";
     if (snapshot.status.connected) {
-      return snapshot.status.localFailing ? "Connected · updates failing" : "Connected · local";
+      return snapshot.status.localFailing ? "已連線 · 更新失敗" : "已連線 · 本機";
     }
     if (snapshot.status.sink === "bridge")
-      return "Publishing · bridge";
+      return "傳送中 · 橋接";
     if (snapshot.status.enabled)
-      return "Disconnected";
-    return "Disabled";
+      return "未連線";
+    return "已停用";
   }
   function sinkTile(snapshot) {
     const status = snapshot.status;
     if (snapshot.fields && snapshot.fields.enabled === false)
-      return ["Off", "Disabled"];
+      return ["關閉", "已停用"];
     if (status.connected) {
-      return ["Local", status.client && status.client.label ? `${status.client.label} · IPC` : "Discord IPC"];
+      return ["本機", status.client && status.client.label ? `${status.client.label} · IPC` : "Discord IPC"];
     }
     if (status.sink === "bridge")
-      return ["Bridge", "Companion app"];
-    return ["Off", "Not connected"];
+      return ["橋接", "橋接小程式"];
+    return ["關閉", "未連線"];
   }
   function renderHostBadge(snapshot) {
     const kind = snapshot && snapshot.status && snapshot.status.hostKind;
@@ -2109,7 +2109,7 @@ pre.log {
     const summary = snapshot.status.lastActivity;
     const details = card ? card.details : summary && summary.details;
     const state = card ? card.state : summary && summary.state;
-    setText("dcard-details", details, "Waiting for first update");
+    setText("dcard-details", details, "等待第一次更新");
     setText("dcard-state", state);
     const match = card && STATE_ASSET_RE.exec(card.smallImageKey);
     setAttr($("dcard-img"), "src", stateImage(match ? match[1] : "idle"));
@@ -2952,8 +2952,8 @@ pre.log {
         }
         $("btn-reset-order")?.addEventListener("click", () => {
           orderPref.set(DEFAULT_BLOCK_ORDER.slice());
-          flash("Layout order reset.");
-          announceOrder("Layout order reset to default.");
+          flash("已重設版面順序。");
+          announceOrder("版面順序已回到預設。");
         });
         orderPref.load();
       }
@@ -2993,7 +2993,7 @@ pre.log {
     renderControls(snapshot);
     renderAgents(agents);
     renderLeaderboards(snapshot, (enabled) => viewController.setLeaderboardsEnabled(enabled));
-    setText("btn-toggle", fields && fields.enabled === false ? "Resume" : "Pause");
+    setText("btn-toggle", fields && fields.enabled === false ? "繼續" : "暫停");
     const logs = snapshot.logs || [];
     setText("logs-summary", `Logs (${logs.length})`);
     if (logs.length) {
@@ -3034,7 +3034,7 @@ pre.log {
     $("app")?.classList.add("hidden");
     const note = $("static-note");
     if (note) {
-      note.textContent = "Open this panel in the Orca desktop app to see live status.";
+      note.textContent = "在歐卡桌面版打開這個面板才看得到即時狀態。";
       note.classList.remove("hidden");
     }
   } else {
@@ -3043,7 +3043,7 @@ pre.log {
     if (star && orca.shell?.openExternal) {
       star.addEventListener("click", () => {
         const url = ["ht", "tps://github.com/jondmarien/orca-discord-presence"].join("");
-        orca.shell?.openExternal?.(url).catch(() => flash("Could not open GitHub."));
+        orca.shell?.openExternal?.(url).catch(() => flash("打不開 GitHub。"));
       });
     } else if (star) {
       star.disabled = true;

@@ -37,11 +37,11 @@ function renderClients(snapshot: PresencePanelSnapshot): void {
     clientsSignature = signature
     clearChildren(select)
     const entries: Array<{ id: string; label: string; disabled?: boolean }> = [
-      { id: 'auto', label: 'Auto (first found)' },
+      { id: 'auto', label: '自動（第一個找到的）' },
       ...clients
     ]
     if (missing) {
-      entries.push({ id: chosen, label: `${clientIdName(chosen)} (not running)`, disabled: true })
+      entries.push({ id: chosen, label: `${clientIdName(chosen)}（沒在執行）`, disabled: true })
     }
     entries.forEach((entry) => {
       const option = document.createElement('option')
@@ -59,7 +59,7 @@ function renderClients(snapshot: PresencePanelSnapshot): void {
     'client-note',
     fallback
       ? `Chosen client not running \u2014 using ${
-          snapshot.status.client ? snapshot.status.client.label : 'the first one found'
+          snapshot.status.client ? snapshot.status.client.label : '第一個找到的'
         }.`
       : ''
   )
@@ -99,7 +99,7 @@ export function wireControls(getLastSnapshot: () => PresencePanelSnapshot | null
   const writeSetting = (key: string, value: unknown, els: BusyControl[]): Promise<void> => {
     const host = getOrca()?.host
     if (!host || typeof host.call !== 'function') {
-      flash('Settings are not available in this host.')
+      flash('這裡無法使用設定。')
       const snap = getLastSnapshot()
       if (snap) renderControls(snap)
       return Promise.resolve()
@@ -181,7 +181,7 @@ export function wireActionButtons(
   const run = (command: string, doneMessage: string) =>
     request<{ ok?: boolean; message?: string }>('presence.run', { command }).then(
       (result) => {
-        flash(result && result.ok === false ? result.message || 'Command failed.' : doneMessage)
+        flash(result && result.ok === false ? result.message || '指令失敗。' : doneMessage)
         return onRefresh()
       },
       (error) => {
@@ -190,17 +190,17 @@ export function wireActionButtons(
     )
 
   $('btn-refresh')?.addEventListener('click', () => void forceRefresh())
-  $('btn-status')?.addEventListener('click', () => void run('presence.status', 'Status sent as a notification.'))
-  $('btn-toggle')?.addEventListener('click', () => void run('presence.toggle', 'Toggled presence.'))
-  $('btn-reload')?.addEventListener('click', () => void run('presence.reload', 'Reloaded the Discord connection.'))
-  $('btn-clear')?.addEventListener('click', () => void run('presence.clear', 'Presence cleared until the next event.'))
+  $('btn-status')?.addEventListener('click', () => void run('presence.status', '狀態已用通知送出。'))
+  $('btn-toggle')?.addEventListener('click', () => void run('presence.toggle', '已切換顯示。'))
+  $('btn-reload')?.addEventListener('click', () => void run('presence.reload', '已重新連線 Discord。'))
+  $('btn-clear')?.addEventListener('click', () => void run('presence.clear', '已清除狀態，下次有動作時再顯示。'))
 }
 
 export function wireLogs(): void {
   $('btn-log-clear')?.addEventListener('click', () => {
     const logEl = $('log-view')
     if (logEl) logEl.textContent = ''
-    flash('Cleared this view only (not the on-disk log).')
+    flash('只清除畫面（記錄檔沒刪）。')
   })
 
   $('btn-log-copy')?.addEventListener('click', () => {
@@ -228,7 +228,7 @@ export function wireLogs(): void {
       copiedSync = false
     }
     if (copiedSync) {
-      flash('Logs copied.')
+      flash('記錄已複製。')
       return
     }
     const fallback = () => {
@@ -236,7 +236,7 @@ export function wireLogs(): void {
       flash('Logs selected \u2014 copy with the system shortcut.')
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => flash('Logs copied.'), fallback)
+      navigator.clipboard.writeText(text).then(() => flash('記錄已複製。'), fallback)
     } else {
       fallback()
     }
@@ -257,7 +257,7 @@ export function wireLogs(): void {
           })
         )
         .then(
-          (result) => flash(result && result.status === 'saved' ? 'Logs saved.' : 'Save cancelled.'),
+          (result) => flash(result && result.status === 'saved' ? '記錄已存檔。' : '已取消存檔。'),
           (error) => flash(`Save failed: ${errorText(error)}`)
         )
     })

@@ -35,10 +35,10 @@ export const STATE_FILES: Record<PanelState, string> = {
 }
 
 const DETAIL_LABELS: Record<DetailLevel, string> = {
-  off: 'Off',
-  generic: 'Generic',
-  workspace: 'Workspace',
-  full: 'Full'
+  off: '關閉',
+  generic: '一般',
+  workspace: '工作區',
+  full: '完整'
 }
 
 export const DETAIL_LEVEL_ENTRIES: ReadonlyArray<readonly [DetailLevel, string]> = DETAIL_LEVELS.map(
@@ -48,17 +48,17 @@ export const DETAIL_LEVEL_ENTRIES: ReadonlyArray<readonly [DetailLevel, string]>
 export type PanelSectionDef = readonly [PanelSectionId, string, string]
 
 const SECTION_META: Record<PanelSectionId, readonly [string, string]> = {
-  preview: ['preview-card', 'Discord preview'],
-  strip: ['strip-card', 'Last 30 min'],
-  tiles: ['tile-agents-card', 'Agents tile'],
-  sink: ['tile-sink-card', 'Sending to'],
-  client: ['client-card', 'Discord client'],
-  detail: ['detail-card', 'Detail level'],
-  agents: ['agents-card', 'Agents'],
-  toggles: ['toggles-card', 'Show on Discord'],
-  actions: ['actions-row', 'Actions'],
-  leaderboards: ['leaderboards-card', 'Leaderboards'],
-  logs: ['logs-box', 'Logs']
+  preview: ['preview-card', 'Discord 預覽'],
+  strip: ['strip-card', '最近 30 分鐘'],
+  tiles: ['tile-agents-card', 'AI 房數卡'],
+  sink: ['tile-sink-card', '送往'],
+  client: ['client-card', 'Discord 程式'],
+  detail: ['detail-card', '顯示詳細度'],
+  agents: ['agents-card', 'AI 房'],
+  toggles: ['toggles-card', '在 Discord 顯示'],
+  actions: ['actions-row', '動作'],
+  leaderboards: ['leaderboards-card', '排行榜'],
+  logs: ['logs-box', '記錄']
 }
 
 /** Hideable sections in canonical `HIDDEN_PANEL_IDS` order: `[id, elementId, label]`. */
@@ -92,7 +92,7 @@ export const CLIENT_FAMILY_NAMES: Record<string, string> = {
 }
 
 export const HOST_LABELS: Record<string, string> = {
-  local: 'Local',
+  local: '本機',
   ssh: 'SSH',
   wsl: 'WSL/VM'
 }

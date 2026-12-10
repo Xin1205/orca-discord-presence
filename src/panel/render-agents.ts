@@ -89,11 +89,11 @@ export function renderAgents(agents: readonly PresencePanelAgent[]): void {
     row.className = clickable ? 'agent-row agent-btn' : 'agent-row'
     if (clickable) {
       row.setAttribute('type', 'button')
-      row.setAttribute('title', 'Jump to agent terminal')
+      row.setAttribute('title', '跳到這個 AI 房的終端機')
       row.addEventListener('click', () => {
         request<{ ok?: boolean; message?: string }>('presence.focus-agent', { key: agent.focusKey }).then(
           (res) => {
-            if (res && res.ok === false) flash(res.message || 'Could not focus agent terminal.')
+            if (res && res.ok === false) flash(res.message || '無法切到這個 AI 房的終端機。')
           },
           (error) => {
             flash(`Focus failed: ${errorText(error)}`)

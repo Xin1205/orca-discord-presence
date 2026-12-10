@@ -195,7 +195,7 @@ export const DEFAULT_SETTINGS: Readonly<PresenceSettings> = Object.freeze({
   bridgeUrl: '',
   bridgeToken: '',
   // Default on for this debug-friendly release; toggle off via command.
-  debugLogging: true,
+  debugLogging: false,
   openUrl: '',
   showOpenButton: false,
   openButtonLabel: DEFAULT_OPEN_BUTTON_LABEL,

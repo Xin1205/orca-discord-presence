@@ -266,8 +266,8 @@ export function createPanelViewController(): PanelViewController {
       }
       $('btn-reset-order')?.addEventListener('click', () => {
         orderPref.set(DEFAULT_BLOCK_ORDER.slice())
-        flash('Layout order reset.')
-        announceOrder('Layout order reset to default.')
+        flash('已重設版面順序。')
+        announceOrder('版面順序已回到預設。')
       })
       void orderPref.load()
     }

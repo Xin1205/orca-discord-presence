@@ -4,7 +4,7 @@
   "execution": "trusted-worker",
   "id": "discord-presence",
   "name": "Rich Presence for Discord",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "icon": "assets/icon.png",
   "cover": {
     "path": "assets/cover.webp",
@@ -22,7 +22,7 @@
       "caption": "Minimal view"
     }
   ],
-  "description": "Shows your Orca workspace, branch and agent state on your Discord profile. Every field is opt-in. Not affiliated with Discord.",
+  "description": "把歐卡的工作狀態顯示在 Discord 個人檔案上（正在玩）。每個欄位都要自己打開才會顯示。與 Discord 官方無關。繁中版。",
   "author": {
     "name": "Jonathan Marien",
     "url": "https://github.com/jondmarien"
@@ -39,7 +39,7 @@
     "panels": [
       {
         "id": "presence",
-        "title": "Rich Presence",
+        "title": "Discord 狀態",
         "icon": {
           "path": "M4 17.5C5.2 12 8 7.2 12 5C11.3 9.2 12.6 12.5 15.5 15M3 18.5C6.5 16.5 10.5 16.5 14 18.5C16.5 19.8 19 19.5 21 18.2M15.5 8.5A4.2 4.2 0 0 1 18.5 12.5M17.2 5.2A8 8 0 0 1 21.5 12.5",
           "viewBox": "0 0 24 24",
@@ -51,68 +51,68 @@
     "commands": [
       {
         "id": "presence.toggle",
-        "title": "Rich Presence: Enable/Disable"
+        "title": "Discord 狀態：開／關"
       },
       {
         "id": "presence.open-panel",
-        "title": "Rich Presence: Show or Hide Panel",
+        "title": "Discord 狀態：顯示或隱藏面板",
         "action": "sidebar.right.toggle"
       },
       {
         "id": "presence.status",
-        "title": "Rich Presence: Show Status"
+        "title": "Discord 狀態：查看目前狀態"
       },
       {
         "id": "presence.reload",
-        "title": "Rich Presence: Reload RPC"
+        "title": "Discord 狀態：重新連線"
       },
       {
         "id": "presence.detail-level",
-        "title": "Rich Presence: Cycle Detail Level"
+        "title": "Discord 狀態：切換顯示詳細度"
       },
       {
         "id": "presence.toggle-branch",
-        "title": "Rich Presence: Toggle Branch"
+        "title": "Discord 狀態：顯示分支 開／關"
       },
       {
         "id": "presence.toggle-agent-state",
-        "title": "Rich Presence: Toggle Agent State"
+        "title": "Discord 狀態：顯示 AI 房狀態 開／關"
       },
       {
         "id": "presence.toggle-terminals",
-        "title": "Rich Presence: Toggle Terminal Count"
+        "title": "Discord 狀態：顯示終端機數 開／關"
       },
       {
         "id": "presence.toggle-machine",
-        "title": "Rich Presence: Toggle Machine Name"
+        "title": "Discord 狀態：顯示電腦名稱 開／關"
       },
       {
         "id": "presence.toggle-elapsed",
-        "title": "Rich Presence: Toggle Elapsed Timer"
+        "title": "Discord 狀態：顯示計時 開／關"
       },
       {
         "id": "presence.toggle-bridge",
-        "title": "Rich Presence: Toggle Bridge"
+        "title": "Discord 狀態：遠端橋接 開／關"
       },
       {
         "id": "presence.debug-logging",
-        "title": "Rich Presence: Toggle Debug Logging"
+        "title": "Discord 狀態：除錯記錄 開／關"
       },
       {
         "id": "presence.toggle-open-button",
-        "title": "Rich Presence: Toggle Open Button"
+        "title": "Discord 狀態：顯示按鈕 開／關"
       },
       {
         "id": "presence.toggle-agent-count",
-        "title": "Rich Presence: Toggle Agent Count"
+        "title": "Discord 狀態：顯示 AI 房數 開／關"
       },
       {
         "id": "presence.clear",
-        "title": "Rich Presence: Clear"
+        "title": "Discord 狀態：清除"
       },
       {
         "id": "presence.configure",
-        "title": "Rich Presence: Configure"
+        "title": "Discord 狀態：設定"
       }
     ],
     "statusBarItems": [
@@ -120,22 +120,22 @@
         "id": "presence",
         "text": "Discord",
         "icon": "bot",
-        "tooltip": "Rich Presence for Discord",
+        "tooltip": "Discord 狀態顯示",
         "command": "presence.open-panel"
       }
     ],
     "settings": [
       {
         "key": "enabled",
-        "title": "Show Rich Presence",
-        "description": "Master switch. Off clears your Discord activity.",
+        "title": "顯示 Discord 狀態",
+        "description": "總開關。關掉會清除妳在 Discord 上的狀態。",
         "type": "boolean",
         "default": true
       },
       {
         "key": "detailLevel",
-        "title": "Detail level",
-        "description": "How much Orca detail Discord may see. Generic shows no repo, branch or machine name.",
+        "title": "顯示詳細度",
+        "description": "Discord 能看到多少歐卡資訊。「一般」不顯示專案、分支與電腦名稱。",
         "type": "string",
         "default": "generic",
         "enum": [
@@ -145,66 +145,66 @@
           "full"
         ],
         "enumLabels": [
-          "Off",
-          "Generic",
-          "Workspace",
-          "Full"
+          "關閉",
+          "一般（只顯示一句話）",
+          "工作區",
+          "完整"
         ]
       },
       {
         "key": "applicationId",
-        "title": "Discord Application ID",
-        "description": "Your own Discord Application ID. Leave as is to use the shipped one; an invalid value falls back to it.",
+        "title": "Discord 應用程式編號",
+        "description": "你自己的 Discord 應用程式編號。維持原值就用作者提供的；填錯會自動退回原值。",
         "type": "string",
         "default": "1545653843239374848",
         "maxLength": 20
       },
       {
         "key": "machineLabel",
-        "title": "Machine name",
-        "description": "Name shown instead of this computer's hostname. Only used when \"Show machine name\" is on and detail is not Generic. Empty uses the hostname.",
+        "title": "電腦名稱",
+        "description": "取代本機名稱顯示的名字。只在「顯示電腦名稱」開啟且詳細度不是「一般」時使用；空白就用本機名稱。",
         "type": "string",
         "default": ""
       },
       {
         "key": "showBranch",
-        "title": "Show git branch",
-        "description": "Include the branch name. Needs detail level Full.",
+        "title": "顯示 Git 分支",
+        "description": "顯示分支名稱。詳細度要是「完整」。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "showAgentState",
-        "title": "Show agent state",
-        "description": "Show whether an agent is working, waiting or blocked.",
+        "title": "顯示 AI 房狀態",
+        "description": "顯示 AI 正在工作、等待或卡住。",
         "type": "boolean",
         "default": true
       },
       {
         "key": "showTerminals",
-        "title": "Show terminal count",
-        "description": "Include how many terminals are open.",
+        "title": "顯示終端機數",
+        "description": "顯示開了幾個終端機。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "showMachine",
-        "title": "Show machine name",
-        "description": "Include the machine name. Needs detail level Full.",
+        "title": "顯示電腦名稱",
+        "description": "顯示電腦名稱。詳細度要是「完整」。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "showElapsed",
-        "title": "Show elapsed timer",
-        "description": "Show an elapsed timer on Discord.",
+        "title": "顯示計時",
+        "description": "在 Discord 上顯示經過時間。",
         "type": "boolean",
         "default": true
       },
       {
         "key": "elapsedMode",
-        "title": "Elapsed timer counts",
-        "description": "Session counts while you work in Orca and resets after 30 minutes with no activity.",
+        "title": "計時方式",
+        "description": "「本次工作時間」在歐卡有動作時累計，閒置 30 分鐘歸零。",
         "type": "string",
         "default": "session",
         "enum": [
@@ -212,28 +212,28 @@
           "state"
         ],
         "enumLabels": [
-          "Time in Orca this session",
-          "Time in the current agent state"
+          "本次在歐卡的工作時間",
+          "目前 AI 狀態持續的時間"
         ]
       },
       {
         "key": "showStatusBar",
-        "title": "Show status bar item",
-        "description": "Show presence state in Orca's status bar.",
+        "title": "顯示底部狀態列",
+        "description": "在歐卡底部狀態列顯示一顆按鈕。",
         "type": "boolean",
         "default": true
       },
       {
         "key": "bridgeEnabled",
-        "title": "Use HTTP bridge",
-        "description": "Send presence to the companion app when Discord is not reachable locally, for example from a remote machine.",
+        "title": "使用遠端橋接",
+        "description": "本機連不到 Discord 時（例如在遠端電腦），改送到橋接小程式。預設關閉。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "bridgeUrl",
-        "title": "Bridge URL",
-        "description": "Base URL of the Orca Presence companion that talks to Discord (http or https). Empty when unused.",
+        "title": "橋接網址",
+        "description": "負責連 Discord 的橋接小程式網址（http 或 https）。不用就留空。",
         "type": "string",
         "default": "",
         "maxLength": 512,
@@ -241,15 +241,15 @@
       },
       {
         "key": "debugLogging",
-        "title": "Debug logging",
-        "description": "Write detailed diagnostics to the plugin log.",
+        "title": "除錯記錄",
+        "description": "把詳細的診斷資訊寫進外掛記錄檔。繁中版預設關閉。",
         "type": "boolean",
-        "default": true
+        "default": false
       },
       {
         "key": "openUrl",
-        "title": "Button URL",
-        "description": "HTTPS link for the optional Discord button. Empty means no button.",
+        "title": "按鈕網址",
+        "description": "Discord 上選用按鈕的 HTTPS 連結。留空就沒有按鈕。",
         "type": "string",
         "default": "",
         "maxLength": 512,
@@ -257,37 +257,37 @@
       },
       {
         "key": "showOpenButton",
-        "title": "Show button",
-        "description": "Attach the button to your activity. Needs a Button URL.",
+        "title": "顯示按鈕",
+        "description": "在 Discord 狀態加一顆按鈕。要先填按鈕網址。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "openButtonLabel",
-        "title": "Button label",
-        "description": "Text on the Discord button (1-32 characters).",
+        "title": "按鈕文字",
+        "description": "Discord 按鈕上的字（1～32 字）。",
         "type": "string",
         "default": "Open Orca",
         "maxLength": 32
       },
       {
         "key": "showAgentCount",
-        "title": "Show agent count",
-        "description": "Include how many agents are running.",
+        "title": "顯示 AI 房數",
+        "description": "顯示有幾個 AI 在跑。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "showProject",
-        "title": "Show project name",
-        "description": "Prefix the workspace name with its project/repository name. Needs detail level Workspace or Full.",
+        "title": "顯示專案名稱",
+        "description": "在工作區名稱前加專案名稱。詳細度要是「工作區」或「完整」。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "showSessionStats",
-        "title": "Show session stats",
-        "description": "Include local agent token or message counts on Discord. Off by default; reads session history only when enabled.",
+        "title": "顯示對話統計",
+        "description": "把本機 AI 的 token 數或訊息數顯示在 Discord 上。預設關閉，開啟才會讀對話歷史。",
         "type": "string",
         "default": "off",
         "enum": [
@@ -297,30 +297,30 @@
           "both"
         ],
         "enumLabels": [
-          "Off",
-          "Token count",
-          "Message count",
-          "Tokens and messages"
+          "關閉",
+          "Token 數",
+          "訊息數",
+          "兩者都顯示"
         ]
       },
       {
         "key": "showLeaderboards",
-        "title": "Show Leaderboards panel card",
-        "description": "Show a local workspace message and token leaderboard in the panel. Panel-only; never sent to Discord.",
+        "title": "顯示排行榜卡片",
+        "description": "在面板顯示本機各工作區的訊息與 token 排行。只在面板，不會送到 Discord。",
         "type": "boolean",
         "default": false
       },
       {
         "key": "hiddenPanels",
-        "title": "Hidden panels",
-        "description": "Panel sections to hide, comma separated: preview, strip, tiles, sink, client, detail, agents, toggles, actions, leaderboards, logs. The eye buttons in the panel edit this.",
+        "title": "隱藏的區塊",
+        "description": "要隱藏的面板區塊，用逗號分隔（英文代號照原樣）：preview, strip, tiles, sink, client, detail, agents, toggles, actions, leaderboards, logs。面板上的眼睛按鈕會改這裡。",
         "type": "string",
         "default": ""
       },
       {
         "key": "panelOrder",
-        "title": "Panel section order",
-        "description": "Custom order of panel sections, comma separated: actions, preview, strip, tiles, sink, client, detail, agents, toggles, leaderboards, logs. Empty uses the default order.",
+        "title": "區塊順序",
+        "description": "面板區塊的自訂順序，用逗號分隔（英文代號照原樣）。留空用預設順序。",
         "type": "string",
         "default": ""
       }

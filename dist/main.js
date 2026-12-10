@@ -773,7 +773,7 @@ var DEFAULT_SETTINGS = Object.freeze({
   bridgeEnabled: false,
   bridgeUrl: "",
   bridgeToken: "",
-  debugLogging: true,
+  debugLogging: false,
   openUrl: "",
   showOpenButton: false,
   openButtonLabel: DEFAULT_OPEN_BUTTON_LABEL,

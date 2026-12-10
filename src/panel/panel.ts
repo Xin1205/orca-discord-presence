@@ -66,7 +66,7 @@ function render(snapshot: PresencePanelSnapshot): void {
   renderControls(snapshot)
   renderAgents(agents)
   renderLeaderboards(snapshot, (enabled) => viewController.setLeaderboardsEnabled(enabled))
-  setText('btn-toggle', fields && fields.enabled === false ? 'Resume' : 'Pause')
+  setText('btn-toggle', fields && fields.enabled === false ? '繼續' : '暫停')
   const logs = snapshot.logs || []
   setText('logs-summary', `Logs (${logs.length})`)
   if (logs.length) {
@@ -111,7 +111,7 @@ if (!orca || !orca.plugin || typeof orca.plugin.request !== 'function') {
   $('app')?.classList.add('hidden')
   const note = $('static-note')
   if (note) {
-    note.textContent = 'Open this panel in the Orca desktop app to see live status.'
+    note.textContent = '在歐卡桌面版打開這個面板才看得到即時狀態。'
     note.classList.remove('hidden')
   }
 } else {
@@ -122,7 +122,7 @@ if (!orca || !orca.plugin || typeof orca.plugin.request !== 'function') {
       // Keep literal network URLs out of the generated panel. Orca opens this
       // fixed repository in the system browser only after a click.
       const url = ['ht', 'tps://github.com/jondmarien/orca-discord-presence'].join('')
-      void orca.shell?.openExternal?.(url).catch(() => flash('Could not open GitHub.'))
+      void orca.shell?.openExternal?.(url).catch(() => flash('打不開 GitHub。'))
     })
   } else if (star) {
     star.disabled = true
