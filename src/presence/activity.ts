@@ -129,11 +129,11 @@ export function localAssetName(key: string): string {
  * claims completion.
  */
 const AGENT_STATE_LABELS = {
-  working: { label: 'working', asset: 'working' },
-  blocked: { label: 'blocked', asset: 'blocked' },
-  waiting: { label: 'waiting for input', asset: 'waiting' },
-  done: { label: 'completed', asset: 'completed' },
-  idle: { label: 'idle', asset: 'idle' }
+  working: { label: 'AI 工作中', asset: 'working' },
+  blocked: { label: 'AI 卡住了', asset: 'blocked' },
+  waiting: { label: 'AI 等我回覆', asset: 'waiting' },
+  done: { label: 'AI 完成了', asset: 'completed' },
+  idle: { label: '閒置', asset: 'idle' }
 } as const
 
 /**
@@ -161,7 +161,7 @@ function agentVisual(state: string | undefined) {
  */
 function buildDetails(snapshot: PresenceSnapshot, settings: PresenceSettings): string {
   if (settings.detailLevel === 'generic') {
-    return 'Working in Orca'
+    return '在歐卡工作中'
   }
   const project = settings.showProject && snapshot.projectName ? snapshot.projectName.trim() : ''
   const workspace = snapshot.displayName?.trim() || ''
@@ -186,27 +186,27 @@ function buildDetails(snapshot: PresenceSnapshot, settings: PresenceSettings): s
 function buildState(snapshot: PresenceSnapshot, settings: PresenceSettings): string {
   const parts: string[] = []
   if (settings.showAgentCount && typeof snapshot.agentCount === 'number' && snapshot.agentCount > 0) {
-    parts.push(`${snapshot.agentCount} agent${snapshot.agentCount === 1 ? '' : 's'}`)
+    parts.push(`${snapshot.agentCount} 個 AI`)
   }
   if (settings.showAgentState) {
     parts.push(agentVisual(snapshot.agentState).label)
   }
   if (settings.showTerminals && typeof snapshot.terminalCount === 'number') {
-    parts.push(`${snapshot.terminalCount} terminal${snapshot.terminalCount === 1 ? '' : 's'}`)
+    parts.push(`${snapshot.terminalCount} 個終端機`)
   }
   if (
     (settings.showSessionStats === 'tokens' || settings.showSessionStats === 'both') &&
     typeof snapshot.sessionTokens === 'number' &&
     snapshot.sessionTokens > 0
   ) {
-    parts.push(`${formatCompactCount(snapshot.sessionTokens)} tokens`)
+    parts.push(`${formatCompactCount(snapshot.sessionTokens)} token`)
   }
   if (
     (settings.showSessionStats === 'messages' || settings.showSessionStats === 'both') &&
     typeof snapshot.sessionMessages === 'number' &&
     snapshot.sessionMessages > 0
   ) {
-    parts.push(`${formatCompactCount(snapshot.sessionMessages)} ${snapshot.sessionMessages === 1 ? 'msg' : 'msgs'}`)
+    parts.push(`${formatCompactCount(snapshot.sessionMessages)} 則訊息`)
   }
   // Machine identity is workspace-level information: never at 'generic'.
   if (settings.showMachine && settings.detailLevel !== 'generic') {
@@ -256,7 +256,7 @@ export function buildActivity(
     details: clamp(buildDetails(snapshot, settings)),
     assets: {
       large_image: `orca${DISCORD_ASSET_SUFFIX}`,
-      large_text: 'Orca',
+      large_text: '歐卡',
       small_image: small.asset,
       small_text: small.label
     }

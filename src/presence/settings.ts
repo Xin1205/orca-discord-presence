@@ -160,7 +160,7 @@ export const SHIPPED_APPLICATION_ID = '1545653843239374848'
 /**
  * Default Discord activity button label (within the 1–32 char limit).
  */
-export const DEFAULT_OPEN_BUTTON_LABEL = 'Open Orca'
+export const DEFAULT_OPEN_BUTTON_LABEL = '打開歐卡'
 
 /**
  * Discord activity button URL maximum (official Activity Buttons schema).

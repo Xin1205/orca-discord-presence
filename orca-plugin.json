@@ -4,7 +4,7 @@
   "execution": "trusted-worker",
   "id": "discord-presence",
   "name": "Rich Presence for Discord",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "icon": "assets/icon.png",
   "cover": {
     "path": "assets/cover.webp",
@@ -267,7 +267,7 @@
         "title": "按鈕文字",
         "description": "Discord 按鈕上的字（1～32 字）。",
         "type": "string",
-        "default": "Open Orca",
+        "default": "打開歐卡",
         "maxLength": 32
       },
       {
