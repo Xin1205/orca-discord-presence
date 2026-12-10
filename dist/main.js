@@ -3247,10 +3247,10 @@ function createSessionClock({ gapMs = SESSION_GAP_MS, now = () => Date.now() } =
 
 // src/presence/status-bar.ts
 var AGENT_TEXT = {
-  working: { text: "Working", tone: "accent" },
-  blocked: { text: "Blocked", tone: "danger" },
-  waiting: { text: "Waiting", tone: "warning" },
-  done: { text: "Done", tone: "success" }
+  working: { text: "工作中", tone: "accent" },
+  blocked: { text: "卡住", tone: "danger" },
+  waiting: { text: "等你", tone: "warning" },
+  done: { text: "完成", tone: "success" }
 };
 function formatDuration(ms) {
   const minutes = Math.floor(Math.max(0, ms) / 60000);
@@ -3268,14 +3268,14 @@ function renderStatusBar({
   nowMs
 }) {
   const visible = settings.showStatusBar;
-  const click = "Click to show or hide the panel.";
+  const click = "按一下顯示或隱藏面板。";
   if (!status.enabled || status.heldClear || settings.detailLevel === "off") {
     return {
       id: "presence",
-      text: "Discord off",
+      text: "Discord 關閉",
       icon: "bot",
       tone: "neutral",
-      tooltip: `Discord: off. ${click}`,
+      tooltip: `Discord：已關閉。${click}`,
       visible
     };
   }
@@ -3286,13 +3286,13 @@ function renderStatusBar({
   if (typeof elapsedStartMs === "number" && settings.showElapsed) {
     parts.push(formatDuration(nowMs - elapsedStartMs));
   }
-  parts.push(notConnected ? "not connected" : `connected via ${status.sink ?? "local"}`);
+  parts.push(notConnected ? "未連線" : `已連線（${status.sink === "bridge" ? "遠端橋接" : "本機"}）`);
   return {
     id: "presence",
     text: notConnected || !agent ? "Discord" : `${agent.text}${count}`,
     icon: notConnected ? "warning" : "bot",
     tone: notConnected ? "warning" : agent?.tone ?? "neutral",
-    tooltip: `Discord: ${parts.filter(Boolean).join(" · ")}. ${click}`,
+    tooltip: `Discord：${parts.filter(Boolean).join(" · ")}。${click}`,
     visible
   };
 }
